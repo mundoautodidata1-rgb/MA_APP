@@ -54,11 +54,12 @@
         select:focus, input:focus { outline: none; border-color: #27ae60; background: white; }
         
         .timer-display { font-size: 4rem; font-weight: bold; color: #2c3e50; margin: 2rem 0; text-align: center; font-variant-numeric: tabular-nums; }
-        .btn-group { display: flex; gap: 10px; margin-bottom: 2rem; }
-        button.ctrl-btn { padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; flex: 1; color: white; transition: 0.2s; font-size: 1rem;}
+        .btn-group { display: flex; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap;}
+        button.ctrl-btn { padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; flex: 1; color: white; transition: 0.2s; font-size: 1rem; min-width: 120px;}
         .btn-start { background-color: #27ae60; } .btn-start:hover { background-color: #219150; }
         .btn-pause { background-color: #f39c12; }
         .btn-stop { background-color: #c0392b; }
+        .btn-reset { background-color: #34495e; }
         button:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .manual-form { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #eee; }
@@ -101,32 +102,9 @@
         .btn-cycle-start { background: #27ae60; color: white; padding: 15px 30px; font-size: 1rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;}
         .btn-cycle-start:hover { transform: scale(1.02); }
 
-.cycles-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed; /* Essencial para manter as colunas retas */
-    margin-top: 15px;
-    font-family: sans-serif;
-    border: 1px solid #ddd;
-}
-
-.cycles-table thead th {
-    background-color: #34495e; /* Azul escuro da imagem */
-    color: white;
-    padding: 15px 10px;
-    font-size: 14px;
-    text-align: center;
-    border: 1px solid #2c3e50;
-}
-
-.cycles-table tbody td {
-    padding: 15px 10px;
-    text-align: center;
-    border: 1px solid #eee;
-    vertical-align: middle;
-    font-size: 13px;
-    color: #333;
-}
+        .cycles-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 15px; font-family: sans-serif; border: 1px solid #ddd; }
+        .cycles-table thead th { background-color: #34495e; color: white; padding: 15px 10px; font-size: 14px; text-align: center; border: 1px solid #2c3e50; }
+        .cycles-table tbody td { padding: 15px 10px; text-align: center; border: 1px solid #eee; vertical-align: middle; font-size: 13px; color: #333; }
         .progress-cell { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; }
         .progress-val { font-weight: bold; color: #2c3e50; font-size: 0.9rem;}
         .progress-meta { color: #95a5a6; font-size: 0.7rem; }
@@ -159,54 +137,14 @@
         .day-circle { width: 40px; height: 40px; border-radius: 50%; background: #eee; color: #777; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; transition: 0.3s; user-select: none; font-size: 0.8rem; border: 2px solid transparent; }
         .day-circle.selected { background: #27ae60; color: white; border-color: #2ecc71; box-shadow: 0 2px 8px rgba(39, 174, 96, 0.4); }
 
-
-
-/* Container para garantir que a tabela ocupe tudo sem esmagar */
-.table-wrapper {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.level-table {
-    width: 100%;
-    border-collapse: collapse; /* Une as bordas como na foto original */
-    table-layout: fixed;      /* Mantém as colunas com tamanhos proporcionais */
-}
-
-.level-table th, .level-table td {
-    border: 1px solid #e0e0e0; /* Bordas cinza claro em todos os lados */
-    padding: 10px 5px;
-    text-align: center;
-    vertical-align: middle;
-}
-
-.level-table th {
-    background-color: #f8f9fa;
-    color: #333;
-    font-size: 14px;
-}
-
-/* Larguras específicas para evitar quebras de texto */
-.level-table th:nth-child(1) { width: 70px; }  /* Coluna Nível */
-.level-table th:last-child { width: 80px; }    /* Coluna Total */
-
-/* Inputs internos */
-.level-table input {
-    width: 90%;
-    padding: 6px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    text-align: center;
-    font-size: 14px;
-}
-
-/* Estilo do Percentual (Verde e Negrito) */
-.total-percent {
-    color: #27ae60;
-    font-weight: bold;
-    font-size: 15px;
-}
-
+        .table-wrapper { width: 100%; margin-top: 20px; }
+        .level-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .level-table th, .level-table td { border: 1px solid #e0e0e0; padding: 10px 5px; text-align: center; vertical-align: middle; }
+        .level-table th { background-color: #f8f9fa; color: #333; font-size: 14px; }
+        .level-table th:nth-child(1) { width: 70px; }
+        .level-table th:last-child { width: 80px; }
+        .level-table input { width: 90%; padding: 6px; border: 1px solid #ddd; border-radius: 4px; text-align: center; font-size: 14px; }
+        .total-percent { color: #27ae60; font-weight: bold; font-size: 15px; }
 
         .level-badge { font-weight: bold; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; display: inline-block; width: 25px; text-align: center;}
         .lvl-c2 { background-color: #2c3e50; } .lvl-c1 { background-color: #34495e; }
@@ -222,15 +160,6 @@
         .about-img { max-width: 400px; height: auto; margin: 20px auto; display: block; }
         .about-txt-top { font-size: 1.1rem; color: #2c3e50; font-weight: bold; margin-bottom: 10px; }
         .about-txt-bottom { font-size: 1rem; color: #7f8c8d; margin-top: 10px; }
-
-
-        /* Aulas */
-        .aulas-text-area { width: 100%; height: 150px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Segoe UI', sans-serif; margin-bottom: 20px; resize: vertical; background: #fafafa; }
-        .aulas-centered { text-align: center; margin-top: 40px; padding: 20px; border-top: 1px dashed #eee; }
-        .aulas-img { max-width: 400px; height: auto; margin: 20px auto; display: block; }
-        .aulas-txt-top { font-size: 1.1rem; color: #2c3e50; font-weight: bold; margin-bottom: 10px; }
-        .aulas-txt-bottom { font-size: 1rem; color: #7f8c8d; margin-top: 10px; }
-
 
         /* Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -298,12 +227,14 @@
                         <option value="Escrever">7-Escrever com Tradutor</option>
                         <option value="Conversar">8-Conversar</option>
                         <option value="Escrever">9-Escrever sem Tradutor</option>
-                        <option value="Ensinar">10-Ensinar</option>
+                        <option value="Escutar/Escrever">10-Escutar & Escrever</option>
+                        <option value="Ensinar">11-Ensinar</option>
                     </select>
                     <div class="timer-display" id="timer">00:00:00</div>
                     <div class="btn-group">
                         <button class="ctrl-btn btn-start" onclick="startTimer()" id="btnStart">Iniciar</button>
                         <button class="ctrl-btn btn-pause" onclick="pauseTimer()" id="btnPause" disabled>Pausar</button>
+                        <button class="ctrl-btn btn-reset" onclick="resetTimer()" id="btnReset" disabled>Reiniciar</button>
                         <button class="ctrl-btn btn-stop" onclick="stopTimer()" id="btnStop" disabled>Parar & Salvar</button>
                     </div>
                 </div>
@@ -328,7 +259,8 @@
                         <option value="Escrever">7-Escrever com Tradutor</option>
                         <option value="Conversar">8-Conversar</option>
                         <option value="Escrever">9-Escrever sem Tradutor</option>
-                        <option value="Ensinar">10-Ensinar</option>
+                        <option value="Escutar/Escrever">10-Escutar & Escrever</option>
+                        <option value="Ensinar">11-Ensinar</option>
                     </select>
                     <div class="time-row">
                         <div class="time-group"><label>Horas:</label><input type="number" id="manualHours" min="0" value="0"></div>
@@ -342,139 +274,70 @@
             </div>
 
             <div id="tab-tradutor" class="tab-content">
+			    <div class="tradutor-container">
+                    <h2>Tradutor (Flashcards)</h2>
+                    <div class="idiomas">
+                        <select id="idiomaOrigem">
+                            <option value="pt">Português</option>
+                            <option value="en">Inglês</option>
+                            <option value="es">Espanhol</option>
+                            <option value="fr">Francês</option>
+                            <option value="de">Alemão</option>
+                            <option value="it">Italiano</option>
+                            <option value="ru">Russo</option>
+                            <option value="zh">Chinês</option>
+                            <option value="ja">Japonês</option>
+                            <option value="ar">Árabe</option>
+                        </select>
+                        <button class="invert" onclick="inverterIdiomas()">🔁</button>
+                        <select id="idiomaDestino">
+                            <option value="en">Inglês</option>
+                            <option value="pt">Português</option>
+                            <option value="es">Espanhol</option>
+                            <option value="fr">Francês</option>
+                            <option value="de">Alemão</option>
+                            <option value="it">Italiano</option>
+                            <option value="ru">Russo</option>
+                            <option value="zh">Chinês</option>
+                            <option value="ja">Japonês</option>
+                            <option value="ar">Árabe</option>
+                        </select>
+                    </div>
 
+                    <textarea id="textoOriginal" placeholder="Digite o texto..."></textarea>
+                    <textarea id="textoTraduzido" placeholder="A tradução aparecerá aqui..." readonly style="background:#eef2f5;"></textarea>
 
-			            <div class="tradutor-container">
-                <h2>Tradutor (Flashcards)</h2>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button onclick="salvar()" style="flex: 1;">Salvar Histórico</button>
+                        <button onclick="salvarNoFlashcard()" style="flex: 1; background: #27ae60;">Salvar no Flashcard</button>
+                    </div>
 
-  <div class="idiomas">
-    <select id="idiomaOrigem">
-      <option value="pt">Português</option>
-      <option value="en">Inglês</option>
-      <option value="es">Espanhol</option>
-      <option value="fr">Francês</option>
-      <option value="de">Alemão</option>
-      <option value="it">Italiano</option>
-      <option value="ru">Russo</option>
-      <option value="zh">Chinês</option>
-      <option value="ja">Japonês</option>
-      <option value="ar">Árabe</option>
-    </select>
-
-    <button class="invert" onclick="inverterIdiomas()">🔁</button>
-
-    <select id="idiomaDestino">
-      <option value="en">Inglês</option>
-      <option value="pt">Português</option>
-      <option value="es">Espanhol</option>
-      <option value="fr">Francês</option>
-      <option value="de">Alemão</option>
-      <option value="it">Italiano</option>
-      <option value="ru">Russo</option>
-      <option value="zh">Chinês</option>
-      <option value="ja">Japonês</option>
-      <option value="ar">Árabe</option>
-    </select>
-  </div>
-
-  <textarea id="textoOriginal" placeholder="Digite o texto..."></textarea>
-
-  <textarea id="textoTraduzido" placeholder="A tradução aparecerá aqui..." readonly style="background:#eef2f5;"></textarea>
-
-  <button onclick="salvar()">Salvar</button>
-
-  <input
-    type="text"
-    id="busca"
-    placeholder="Buscar no histórico..."
-  />
-
-  <table>
-    <thead>
-      <tr>
-        <th>Origem</th>
-        <th>Tradução</th>
-        <th>❌</th>
-      </tr>
-    </thead>
-    <tbody id="tabelaTraducoes"></tbody>
-  </table>
-</div>
+                    <input type="text" id="busca" placeholder="Buscar no histórico..." />
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Origem</th>
+                                <th>Tradução</th>
+                                <th>❌</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaTraducoes"></tbody>
+                    </table>
+                </div>
 
 <style>
-.tradutor-container {
-max-width: 100%;      /* Deixa ocupar tudo */
-    width: 100%;          /* Força a largura total */
-    margin: 0;            /* Remove a centralização forçada */
-    padding: 20px;        /* Adiciona um respiro nas bordas para não colar */
-    box-sizing: border-box
-  font-family: Segoe UI, sans-serif;
-}
-
-.idiomas {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-select, textarea, button, input {
-  width: 100%;
-  padding: 10px;
-  font-size: 14px;
-  margin-bottom: 10px;
-  box-sizing: border-box; /* Garante que o padding não quebre o layout */
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-button {
-  border: none;
-  border-radius: 5px;
-  background: #007bff;
-  color: white;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #0056b3;
-}
-
-.invert {
-  width: auto;
-  padding: 0 12px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  word-break: break-word; /* Evita que palavras longas quebrem a tabela */
-}
-
-tbody tr:hover {
-  background: #f2f2f2;
-  cursor: pointer;
-}
-
-td:last-child {
-  text-align: center;
-  cursor: pointer;
-  width: 30px;
-}
-
-/* RESPONSIVO */
-@media (max-width: 600px) {
-  .idiomas {
-    flex-direction: column;
-  }
-}
+.tradutor-container { max-width: 100%; width: 100%; margin: 0; padding: 20px; box-sizing: border-box; font-family: Segoe UI, sans-serif; }
+.idiomas { display: flex; gap: 8px; margin-bottom: 10px; }
+select, textarea, button, input { width: 100%; padding: 10px; font-size: 14px; margin-bottom: 10px; box-sizing: border-box; }
+textarea { min-height: 100px; resize: vertical; }
+button { border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
+button:hover { background: #0056b3; }
+.invert { width: auto; padding: 0 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 8px; word-break: break-word; }
+tbody tr:hover { background: #f2f2f2; cursor: pointer; }
+td:last-child { text-align: center; cursor: pointer; width: 30px; }
+@media (max-width: 600px) { .idiomas { flex-direction: column; } }
 </style>
 
 <script>
@@ -497,29 +360,21 @@ buscaInput.addEventListener("input", renderTabela);
 
 function traduzirDelay() {
   clearTimeout(timer);
-  // Aumentei um pouco o tempo (1s) para evitar chamadas excessivas enquanto digita textos longos
   timer = setTimeout(traduzir, 1000);
 }
 
 async function traduzir() {
   const texto = original.value.trim();
-
   if (!texto) {
     traduzido.value = "";
     traduzido.placeholder = "A tradução aparecerá aqui...";
     return;
   }
-
   traduzido.placeholder = "Traduzindo... Aguarde.";
-  
-  // REGEX: Divide o texto em blocos de até 450 caracteres (segurança para a API)
-  // [\s\S] garante que pegue quebras de linha também
   const chunks = texto.match(/[\s\S]{1,450}/g) || [];
-
   const langPair = `${origemSelect.value}|${destinoSelect.value}`;
   
   try {
-    // Processa todos os pedaços em paralelo
     const promessas = chunks.map(async (chunk) => {
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${langPair}`;
       const res = await fetch(url);
@@ -528,10 +383,7 @@ async function traduzir() {
     });
 
     const resultados = await Promise.all(promessas);
-    
-    // Junta os pedaços e mostra no campo
     traduzido.value = resultados.join("");
-    
   } catch (erro) {
     console.error(erro);
     traduzido.value = "Erro na conexão ou limite diário atingido.";
@@ -539,22 +391,35 @@ async function traduzir() {
 }
 
 function inverterIdiomas() {
-  [origemSelect.value, destinoSelect.value] = 
-    [destinoSelect.value, origemSelect.value];
+  [origemSelect.value, destinoSelect.value] = [destinoSelect.value, origemSelect.value];
   traduzir();
 }
 
 function salvar() {
   if (!original.value || !traduzido.value) return;
-
-  // Adiciona no topo da lista (unshift) ao invés do final
-  historico.unshift({
-    origem: original.value,
-    traducao: traduzido.value
-  });
-
+  historico.unshift({ origem: original.value, traducao: traduzido.value });
   localStorage.setItem("historicoTraducoes", JSON.stringify(historico));
   renderTabela();
+}
+
+// NOVO: Função para salvar direto no Flashcard
+function salvarNoFlashcard() {
+  const orig = original.value.trim();
+  const trad = traduzido.value.trim();
+  if (!orig || !trad) {
+      alert("Por favor, garanta que há um texto de origem e uma tradução antes de salvar no Flashcard.");
+      return;
+  }
+  
+  flashcards.push({ id: Date.now(), front: orig, back: trad, level: 0, nextReview: getRawDateStr(new Date()) });
+  saveAll();
+  
+  if(typeof renderCardList === "function") {
+      renderCardList();
+      prepareStudySession();
+      updateCardGoalStats();
+  }
+  alert("Salvo nos Flashcards com sucesso!");
 }
 
 function excluir(index, e) {
@@ -567,12 +432,7 @@ function excluir(index, e) {
 function renderTabela() {
   const filtro = buscaInput.value.toLowerCase();
   tabela.innerHTML = "";
-
-  historico
-    .filter(item => 
-      item.origem.toLowerCase().includes(filtro) || 
-      item.traducao.toLowerCase().includes(filtro)
-    )
+  historico.filter(item => item.origem.toLowerCase().includes(filtro) || item.traducao.toLowerCase().includes(filtro))
     .forEach((item, index) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -580,25 +440,16 @@ function renderTabela() {
         <td>${item.traducao.substring(0, 50)}${item.traducao.length > 50 ? '...' : ''}</td>
         <td onclick="excluir(${index}, event)">❌</td>
       `;
-
-      // Ao clicar na linha, carrega o texto completo nos campos
       tr.onclick = () => {
         original.value = item.origem;
         traduzido.value = item.traducao;
       };
-
       tabela.appendChild(tr);
     });
 }
-
-// Inicializa a tabela ao carregar
 renderTabela();
 </script>
-
-
             </div>	
-
-
 
             <div id="tab-srs" class="tab-content">
                 <h2>Memorização Espaçada (Flashcards)</h2>
@@ -758,51 +609,39 @@ renderTabela();
                 </div>
             </div>
 
-
             <div id="tab-about" class="tab-content">
                 <h2>Sobre o Aplicativo</h2>
                     <h3>O aplicativo utiliza o Sistema M.A. - um método baseado em ciclos e que registra tudo que tem aprendido para ter mais clareza e constância nos estudos, ou seja, saber para onde e como ir.</h3>
-
                     <h2>1° Entenda seu Nível no Idioma</h2>
 	            <p> - <b>Como começar?</b> Descubra seu nível no idioma através de testes online (Gratuitos ou Pagos).
                     <p> - Os <b>6 níveis até fluência</b>: Iniciante <b>(A1)</b>, Básico <b>(A2)</b>, Intermediário <b>(B1)</b>, Intermediário/Avançado <b>(B2)</b>, Avançado <b>(C1)</b>, Proficiente <b>(C2)</b>.</p>
 	            <p> - Cada nível tem pesos diferentes nos 4 sentidos: <b>Ler, Escutar, Falar e Escrever.</b></p>
 		    <img src="Nível de Idiomas.png" alt="Logo Central" width="500">
 		    <p></p>
-
-  
                     <h2>2° Utilize a Pirâmide de Aprendizagem M.A.</h2>
 	            <p> - <b>Como estudar?</b> Através de categorias que abrangem os 4 sentidos. Adaptado da Pirâmide de William Glasser para melhorar a retenção dos estudos em idiomas.</p>
 		    <p> - <b>10 Categorias de estudos</b> contemplando 1 sentido ou mais ao mesmo tempo.</p>
 		    <p> - <b>Exemplo:</b> assistir a um vídeo com legenda você vai ativar os sentidos da visão e audição.</p>
                     <img src="Pirâmide M.A..png" alt="Logo Central" class="about-img">
                    
-
                     <h2>3° Estude Baseado em Ciclos</h2>
                     <p> - <b>Como estruturar?</b> Seguindo a estratégia do livro "1 Ano em 12 Semanas": Focar em ciclos de 12 semanas (3 meses) invés de 12 meses (1 ano).</p>
 	            <p> - <b>Objetivo:</b> Estudar baseado em ciclos menores para extrair o máximo de resultados e ajustar rotas.</p>
 	            <p> - <b>Terminou um ciclo?</b> Refaça os testes online para ver se seu nível no idioma.</p>
 	            <p> - <b>Avançou de nível?</b> Parabéns!🎉 Ajuste os pesos dos sentidos (1° etapa) e reinicie um novo ciclo.</p> 		    
 	 	    <p> - <b>Não avançou de nível?</b> Não tem problema, importante é persistir 💪 Veja no que pode melhorar e inicie um novo ciclo.</p>
-
 		    <img src="1 Ano em 12 Semanas.png" alt="Logo Central" class="about-img" width="200">
-
 		    
                 <div class="about-centered">
                      <div class="about-txt-bottom">© 2026 App - Mundo Autodidata - Todos os direitos reservados.</div>                   
                 </div>	
-
             </div>
 
-
             <div id="tab-aulas" class="tab-content">
-
                      <h2>Aulas</h2>
                     <h3>Mural com todos os conteúdos do Mundo Autodidata. Comodidade sem precisar sair do App.</h3>
                      <h2>Espanhol</h2>
 <iframe width="768" height="432" src="https://miro.com/app/live-embed/uXjVJcBYmT8=/?embedMode=view_only_without_ui&moveToViewport=-237376,-276274,41598,9575&embedId=240184675892" frameborder="0" scrolling="no" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
-
-
 <iframe 
   width="560" 
   height="315" 
@@ -814,8 +653,6 @@ renderTabela();
   allowfullscreen>
 </iframe>
             </div>
-
-
 
         </div> 
     </div> 
@@ -838,7 +675,22 @@ renderTabela();
             levels: { 'C2': [25,25,25,25], 'C1': [15,20,35,30], 'B2': [20,20,30,30], 'B1': [20,30,30,20], 'A2': [30,30,20,20], 'A1': [35,35,15,15] }
         };
         const levelsOrder = ['C2', 'C1', 'B2', 'B1', 'A2', 'A1'];
-        const senseMap = { "Ler": ["ler"], "Escutar": ["escutar"], "Escrever": ["escrever"], "Ler/Escutar": ["ler", "escutar"], "Ler/Escutar/Falar": ["ler", "escutar", "falar"], "Ler/Falar": ["ler", "falar"], "Escutar/Falar": ["escutar", "falar"], "Escrever com Tradutor": ["escrever"], "Conversar": ["escutar", "falar"], "Escrever sem Tradutor": ["escrever"], "Ensinar": ["falar"] };
+        
+        // NOVO: Adicionado "Escutar/Escrever"
+        const senseMap = { 
+            "Ler": ["ler"], 
+            "Escutar": ["escutar"], 
+            "Escrever": ["escrever"], 
+            "Ler/Escutar": ["ler", "escutar"], 
+            "Ler/Escutar/Falar": ["ler", "escutar", "falar"], 
+            "Ler/Falar": ["ler", "falar"], 
+            "Escutar/Falar": ["escutar", "falar"], 
+            "Escrever com Tradutor": ["escrever"], 
+            "Conversar": ["escutar", "falar"], 
+            "Escrever sem Tradutor": ["escrever"], 
+            "Escutar/Escrever": ["escutar", "escrever"],
+            "Ensinar": ["falar"] 
+        };
 
         function loadData() {
             if(localStorage.getItem('studyData_v11')) studyData = JSON.parse(localStorage.getItem('studyData_v11'));
@@ -854,20 +706,13 @@ renderTabela();
             localStorage.setItem('flashcards_v11', JSON.stringify(flashcards));
         }
 
-
-
-	// --- 2. UTILITÁRIOS ---
+	    // --- 2. UTILITÁRIOS ---
         function getRawDateStr(d) { 
-            // Usa o locale 'sv-SE' (Suécia) pois ele formata nativamente como AAAA-MM-DD
-            // e força o fuso horário para o Brasil (America/Sao_Paulo)
             return d.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); 
         }
-        
         function formatDateBR(raw) { if(!raw) return ''; const parts = raw.split('-'); return `${parts[2]}/${parts[1]}/${parts[0].slice(2)}`; }
         function formatTimeInfo(s) { const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=Math.floor(s%60); return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`; }
         function formatHM(s) { const h=Math.floor(s/3600), m=Math.floor((s%3600)/60); return `${h}h ${m}m`; }
-
-
 
         // --- 3. STATUS DIÁRIO ---
         function updateDailyStats(dateStr = null) {
@@ -933,12 +778,41 @@ renderTabela();
             document.getElementById('card-back').classList.add('visible'); document.getElementById('btn-show-answer').style.display = 'none'; document.getElementById('srs-controls').classList.add('visible');
         }
 
+        // NOVO: Computa 10 segundos ao realizar o flashcard na categoria "Ler/Falar"
         function rateCard(success) {
             const intervals = [1, 3, 7, 14, 30, 60, 90];
             if(success) { currentCard.level++; const daysToAdd = intervals[Math.min(currentCard.level, intervals.length)-1] || 90; const nextDate = new Date(); nextDate.setDate(nextDate.getDate() + daysToAdd); currentCard.nextReview = getRawDateStr(nextDate); } 
             else { currentCard.level = 0; const nextDate = new Date(); nextDate.setDate(nextDate.getDate() + 1); currentCard.nextReview = getRawDateStr(nextDate); }
             const idx = flashcards.findIndex(c => c.id === currentCard.id); flashcards[idx] = currentCard;
+            
+            // Adiciona 10 segundos no Histórico para a categoria "Ler/Falar"
+            logFlashcardTime();
+
             saveAll(); prepareStudySession();
+        }
+
+        function logFlashcardTime() {
+            const today = getRawDateStr(new Date());
+            const actName = "Ler/Falar";
+            
+            // Procura se já existe um registro de "Ler/Falar" hoje para apenas somar o tempo
+            let existingEntry = studyData.find(d => d.rawDate === today && d.activity === actName);
+            
+            if(existingEntry) {
+                existingEntry.duration += 10;
+            } else {
+                const newEntry = {
+                    id: Date.now() + Math.random(),
+                    activity: actName,
+                    duration: 10,
+                    rawDate: today,
+                    displayDate: new Date().toLocaleDateString('pt-BR')
+                };
+                studyData.push(newEntry);
+            }
+            
+            studyData.sort((a,b)=>b.id-a.id);
+            renderLists();
         }
 
         // --- IMPORTAÇÃO CSV ---
@@ -958,8 +832,7 @@ renderTabela();
                 if(line.includes(',')) {
                     const parts = line.split(',');
                     const f = parts[0].trim();
-                    const b = parts.slice(1).join(',').trim(); // Junta o resto caso tenha virgulas no verso
-                    
+                    const b = parts.slice(1).join(',').trim();
                     if(f && b) {
                         flashcards.push({ id: Date.now() + Math.random(), front: f, back: b, level: 0, nextReview: getRawDateStr(new Date()) });
                         addedCount++;
@@ -991,14 +864,12 @@ renderTabela();
             const startDate = new Date(activeCycle.startDate + 'T00:00:00');
             const endDate = new Date(activeCycle.endDate + 'T23:59:59');
             
-            // Total adicionado no ciclo
             const addedInCycle = flashcards.filter(c => c.id >= startDate.getTime() && c.id <= endDate.getTime()).length;
 
             const todayStr = getRawDateStr(new Date());
             const addedToday = flashcards.filter(c => getRawDateStr(new Date(c.id)) === todayStr).length;
             const pendingToday = Math.max(0, dailyGoal - addedToday);
 
-            // CÁLCULO ACUMULATIVO ATÉ ONTEM
             let expectedTotalUntilYesterday = 0;
             let loopDate = new Date(startDate);
             const yesterday = new Date();
@@ -1012,18 +883,13 @@ renderTabela();
                 loopDate.setDate(loopDate.getDate() + 1);
             }
 
-            // Total adicionado até ontem (exclui hoje)
             const addedUntilYesterday = flashcards.filter(c => {
                 const cDate = getRawDateStr(new Date(c.id));
                 return c.id >= startDate.getTime() && c.id <= endDate.getTime() && cDate !== todayStr;
             }).length;
 
-            // Atraso acumulado (se negativo, vira 0)
             const backlog = Math.max(0, expectedTotalUntilYesterday - addedUntilYesterday);
-            
-            // Pendente Total = Atraso acumulado + O que falta hoje
             const pendingTotal = backlog + pendingToday;
-            
             const percent = totalCycleGoal > 0 ? ((addedInCycle / totalCycleGoal) * 100).toFixed(1) : 0;
 
             document.getElementById('cg-today').textContent = pendingToday;
@@ -1087,21 +953,15 @@ renderTabela();
                             <div class="count-box"><span class="count-num">${daysRemaining}</span><span class="count-lbl">Dias Restantes</span></div>
                             <div class="count-box"><span class="count-num">${progressPct}%</span><span class="count-lbl">Progresso</span></div>
                         </div>
-       
-<div class="chart-wrapper" style="position: relative; margin-bottom: 20px;">
-    <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px;">
-        <label style="font-size: 0.85rem; color: #555; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-            <input type="checkbox" id="cycleMetaToggle" checked onchange="renderCycleRadar()" style="margin: 0;"> 
-            <span>Exibir Meta</span>
-        </label>
-    </div>
-    
-    <div style="height: 300px; width: 100%;">
-        <canvas id="cycleRadarChart"></canvas>
-    </div>
-</div>
-
-
+                        <div class="chart-wrapper" style="position: relative; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px;">
+                                <label style="font-size: 0.85rem; color: #555; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" id="cycleMetaToggle" checked onchange="renderCycleRadar()" style="margin: 0;"> 
+                                    <span>Exibir Meta</span>
+                                </label>
+                            </div>
+                            <div style="height: 300px; width: 100%;"><canvas id="cycleRadarChart"></canvas></div>
+                        </div>
                         <div class="cycle-actions"><button class="btn-save" style="background:#e67e22; width:auto;" onclick="endCycle(${activeCycle.id})">🏁 Finalizar Ciclo</button><button class="btn-save" style="background:#c0392b; width:auto;" onclick="deleteCycle(${activeCycle.id})">❌</button></div>
                     </div>`;
                 setTimeout(() => renderCycleRadar(activeCycle), 100);
@@ -1142,11 +1002,34 @@ renderTabela();
 
         function startTimer() { if(!isRunning){ isRunning=true; timerInterval=setInterval(()=>{seconds++;timerDisplay.textContent=formatTimeInfo(seconds)},1000); toggleCtrls(true); }}
         function pauseTimer() { if(isRunning){ clearInterval(timerInterval); isRunning=false; toggleCtrls(false, true); }}
-        function stopTimer() { if(seconds===0)return; clearInterval(timerInterval); isRunning=false; saveStudy(document.getElementById('timerActivity').value, seconds, new Date()); seconds=0; timerDisplay.textContent="00:00:00"; toggleCtrls(false); renderLists(); }
-        function toggleCtrls(active, paused=false) {
-            document.getElementById('btnStart').disabled = active; document.getElementById('btnStart').textContent = paused?"Retomar":"Iniciar";
-            document.getElementById('btnPause').disabled = !active; document.getElementById('btnStop').disabled = !active; document.getElementById('timerActivity').disabled = active;
+        
+        // NOVO: Função para o botão Reiniciar Cronômetro
+        function resetTimer() {
+            if(seconds === 0) return;
+            if(confirm("Deseja realmente reiniciar o cronômetro? O tempo atual não será salvo.")) {
+                seconds = 0;
+                timerDisplay.textContent = "00:00:00";
+                if (!isRunning) {
+                    toggleCtrls(false, false);
+                }
+            }
         }
+
+        function stopTimer() { if(seconds===0)return; clearInterval(timerInterval); isRunning=false; saveStudy(document.getElementById('timerActivity').value, seconds, new Date()); seconds=0; timerDisplay.textContent="00:00:00"; toggleCtrls(false); renderLists(); }
+        
+        // Ajustado para gerenciar estado do novo botão de Reset (Reiniciar)
+        function toggleCtrls(active, paused=false) {
+            document.getElementById('btnStart').disabled = active; 
+            document.getElementById('btnStart').textContent = paused ? "Retomar" : "Iniciar";
+            document.getElementById('btnPause').disabled = !active; 
+            
+            const isEngaged = active || paused;
+            document.getElementById('btnStop').disabled = !isEngaged;
+            document.getElementById('btnReset').disabled = !isEngaged;
+            
+            document.getElementById('timerActivity').disabled = active;
+        }
+
         function saveStudy(act, dur, dateObj, id=null) {
             const raw = getRawDateStr(dateObj);
             const obj = { id: id||Date.now(), activity:act, duration:dur, rawDate:raw, displayDate:dateObj.toLocaleDateString('pt-BR') };
@@ -1273,9 +1156,3 @@ renderTabela();
     </script>
 </body>
 </html>
-
-
-
-
-
-
